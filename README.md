@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Template
 
-## Getting Started
+Template completo para projetos Next.js com configurações de desenvolvimento otimizadas.
 
-First, run the development server:
+## 🚀 Tecnologias
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 15.1.6** - Framework React (versão mais recente)
+- **React 19** - Biblioteca UI
+- **TypeScript 5.7** - Tipagem estática
+- **Tailwind CSS 4** - Estilização
+- **ESLint 9** - Linter
+- **Prettier 3** - Formatador de código
+- **pnpm 10+** - Gerenciador de pacotes
+- **Node.js 22+** - Runtime JavaScript (recomendado)
+
+## 📋 Requisitos
+
+- Node.js 22.0.0 ou superior
+- pnpm 10.0.0 ou superior
+
+Para usar a versão correta do Node.js, você pode usar:
+- **nvm**: `nvm use` (arquivo `.nvmrc` incluído)
+- **fnm**: `fnm use` (arquivo `.node-version` incluído)
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── app/              # App Router (Next.js 13+)
+│   ├── api/          # API Routes
+│   ├── layout.tsx    # Layout principal
+│   └── page.tsx      # Página inicial
+├── components/       # Componentes React
+│   └── ui/          # Componentes UI reutilizáveis
+├── hooks/           # Custom hooks
+├── lib/             # Bibliotecas e utilitários
+├── types/           # Definições de tipos TypeScript
+└── utils/           # Funções utilitárias
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Scripts Disponíveis
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Desenvolvimento
+pnpm dev              # Inicia servidor de desenvolvimento
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Build
+pnpm build            # Build para produção
+pnpm start            # Inicia servidor de produção
 
-## Learn More
+# Qualidade de Código
+pnpm lint             # Verifica erros de lint
+pnpm lint:fix          # Corrige erros de lint automaticamente
+pnpm format            # Formata código com Prettier
+pnpm format:check      # Verifica formatação sem alterar arquivos
+pnpm type-check        # Verifica tipos TypeScript
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 📦 Inicializar Novo Projeto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use o script de inicialização para criar novos projetos Next.js com todas as configurações:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+./init-nextjs-project.sh meu-projeto
+```
 
-## Deploy on Vercel
+Este script irá:
+- ✅ Criar projeto Next.js com TypeScript e Tailwind
+- ✅ Configurar Prettier e ESLint
+- ✅ Criar estrutura de pastas completa
+- ✅ Adicionar componentes e utilitários de exemplo
+- ✅ Configurar scripts do package.json
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎨 Componentes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Button
+
+Componente de botão reutilizável com variantes:
+
+```tsx
+import Button from "@/components/ui/Button";
+
+<Button variant="primary" size="md">
+  Clique aqui
+</Button>
+```
+
+**Variantes**: `primary`, `secondary`, `outline`, `ghost`
+**Tamanhos**: `sm`, `md`, `lg`
+
+## 🔧 Configurações
+
+### Prettier
+
+Configuração em `.prettierrc`. Para formatar:
+
+```bash
+pnpm format
+```
+
+### ESLint
+
+Configuração em `eslint.config.mjs`. Integrado com Prettier.
+
+### TypeScript
+
+Configuração em `tsconfig.json` com path aliases (`@/*`).
+
+## 📝 Convenções
+
+- Use TypeScript para todos os arquivos
+- Componentes em PascalCase
+- Hooks customizados começam com `use`
+- Utilitários em camelCase
+- Arquivos de tipos em `src/types/`
+
+## 🌐 API Routes
+
+Exemplos de API routes em `src/app/api/`:
+
+- `/api/health` - Health check
+- `/api/example` - Exemplo de GET e POST
+
+## 🔗 Links Úteis
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [TypeScript](https://www.typescriptlang.org/docs)
